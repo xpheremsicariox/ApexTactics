@@ -45,4 +45,6 @@ dotnet build ApexTactics.csproj -c Release --no-restore
 
 ## License
 
-ApexTactics is licensed under the PolyForm Noncommercial License 1.0.0. You may fork, modify, and share it for noncommercial purposes with the copyright and license notices kept. Commercial use and selling are not permitted. See `LICENSE.txt`.
+Copyright (c) 2026 PHEREM SICARIO
+
+ApexTactics is free software licensed under the GNU General Public License v3.0. You may fork, modify, share, and sell your version, but distributed versions must remain GPL-3.0, keep the copyright and license notices, mark changes, and provide the corresponding source. See `LICENSE.txt`.
