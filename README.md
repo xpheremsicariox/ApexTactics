@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/MenuBanner.png" alt="ApexTactics by PheremSicario" width="100%">
+</p>
+
 # ApexTactics 2.81 (v2.8.1)
 
 **Intelligent pursuit support. Coordinated police response. Tactical realism.**
