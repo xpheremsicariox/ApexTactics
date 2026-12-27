@@ -38,3 +38,7 @@ LSPDFR, RagePluginHook, and RAGENativeUI are compile-time only and are not store
 dotnet restore ApexTactics.csproj
 dotnet build ApexTactics.csproj -c Release --no-restore
 ```
+
+## License
+
+ApexTactics is licensed under the PolyForm Noncommercial License 1.0.0. You may fork, modify, and share it for noncommercial purposes with the copyright and license notices kept. Commercial use and selling are not permitted. See `LICENSE.txt`.
