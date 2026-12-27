@@ -1,4 +1,4 @@
-name: Build ApexTactics v2 with real SDK references
+name: Build ApexTactics
 
 on:
   push:
@@ -22,43 +22,27 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v2
-
-      - name: Restore RAGE Plugin Hook compile reference
+      - name: Reject third-party DLLs in libs
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path libs | Out-Null
-          Invoke-WebRequest -Uri 'https://www.nuget.org/api/v2/package/RagePluginHook' -OutFile rph.nupkg.zip
-          Expand-Archive -Path rph.nupkg.zip -DestinationPath _rph_pkg -Force
-          $dll = Get-ChildItem _rph_pkg -Recurse -Filter RagePluginHook.dll | Select-Object -First 1
-          if (-not $dll) { throw 'Real RagePluginHook.dll reference not found' }
-          Copy-Item $dll.FullName 'libs/RagePluginHook.dll' -Force
+          $tracked = @(git ls-files -- '*.dll' '**/*.dll')
+          $bad = @($tracked | Where-Object { $_ -ne 'libs/ApexCommon.dll' })
+          if ($bad.Count -gt 0) { $bad | ForEach-Object { Write-Host $_ }; throw 'Only libs/ApexCommon.dll may be tracked; LSPDFR/RPH/RAGENativeUI are compile-only references.' }
+          $PSNativeCommandUseErrorActionPreference = $false
+          $ErrorActionPreference = 'Continue'
+          $hints = @(git grep -n -E '<HintPath>' -- '*.csproj' '*.props' '*.targets')
+          if ($LASTEXITCODE -eq 1) { $hints = @() } elseif ($LASTEXITCODE -ne 0) { throw "git grep failed with exit code $LASTEXITCODE" }
+          $badHints = @($hints | Where-Object { $_ -notmatch 'libs\\ApexCommon\.dll' })
+          if ($badHints.Count -gt 0) { $badHints | ForEach-Object { Write-Host $_ }; throw 'Only ApexCommon may use a libs HintPath.' }
+          $global:LASTEXITCODE = 0
+          exit 0
 
-      - name: Restore RAGENativeUI 1.9.3 compile reference
-        shell: pwsh
-        run: |
-          Invoke-WebRequest -Uri 'https://www.nuget.org/api/v2/package/RAGENativeUI/1.9.3' -OutFile ragenativeui.nupkg.zip
-          Expand-Archive -Path ragenativeui.nupkg.zip -DestinationPath _rnui_pkg -Force
-          $dll = Get-ChildItem _rnui_pkg -Recurse -Filter RAGENativeUI.dll | Select-Object -First 1
-          if (-not $dll) { throw 'RAGENativeUI reference not found' }
-          Copy-Item $dll.FullName 'libs/RAGENativeUI.dll' -Force
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
 
-      - name: Require genuine LSPDFR and ApexCommon build references
-        shell: pwsh
-        run: |
-          # No generated substitute DLLs. The real references must be provided
-          # privately in libs/ by the maintainer before this release can compile.
-          foreach ($dll in @('libs/LSPD First Response.dll', 'libs/ApexCommon.dll', 'libs/RagePluginHook.dll')) {
-            if (-not (Test-Path -LiteralPath $dll)) {
-              throw "Missing genuine $dll. Install an authorized compile reference privately; do not publish or create stubs."
-            }
-            if ((Get-Item -LiteralPath $dll).Length -lt 20000) {
-              throw "Invalid DLL at $dll; refusing to build against a stub."
-            }
-          }
-
-      - name: Verify ApexCommon v1.6.0 dependency
+      - name: Verify ApexCommon dependency
         shell: pwsh
         run: |
           $common = Get-Item libs/ApexCommon.dll
@@ -73,24 +57,21 @@ jobs:
         shell: pwsh
         run: ./scripts/Validate-Config.ps1
 
+      - name: Restore compile-only references
+        run: dotnet restore ApexTactics.csproj
+
       - name: Build ApexTactics for LSPDFR
-        shell: pwsh
-        run: |
-          msbuild ApexTactics.csproj /p:Configuration=Release /p:Platform=x64
-          if ($LASTEXITCODE -ne 0) { throw 'ApexTactics build failed' }
-          if (-not (Test-Path 'bin/Release/ApexTactics.dll')) {
-            throw 'No compiled ApexTactics.dll found'
-          }
+        run: dotnet build ApexTactics.csproj -c Release --no-restore
 
       - name: Package complete ApexTactics install folders
         shell: pwsh
         run: |
-          $assembly = Get-Item bin/Release/ApexTactics.dll
+          $assembly = Get-Item bin/Release/net48/ApexTactics.dll
           if ($assembly.VersionInfo.FileVersion -ne '2.8.1.0') { throw 'Unexpected ApexTactics file version' }
           if ([Reflection.AssemblyName]::GetAssemblyName($assembly.FullName).Name -ne 'ApexTactics') { throw 'Unexpected ApexTactics assembly identity' }
           $dest = 'release/Grand Theft Auto V/Plugins/LSPDFR'
           New-Item -ItemType Directory -Force -Path $dest | Out-Null
-          Copy-Item 'bin/Release/ApexTactics.dll' "$dest/ApexTactics.dll"
+          Copy-Item 'bin/Release/net48/ApexTactics.dll' "$dest/ApexTactics.dll"
           Copy-Item 'Config/ApexTactics.ini' "$dest/ApexTactics.ini"
           New-Item -ItemType Directory -Force -Path "$dest/ApexTactics/Assets" | Out-Null
           Copy-Item 'assets/MenuBanner.png' "$dest/ApexTactics/Assets/MenuBanner.png"
