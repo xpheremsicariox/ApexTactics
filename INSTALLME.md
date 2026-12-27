@@ -1,9 +1,9 @@
-# ApexTactics 2.80 — Easy Install
+# ApexTactics 2.81 (v2.8.1) — Easy Install
 
 ## Requirements
 
 - GTA V, LSPDFR and RAGE Plugin Hook (compatible versions).
-- **ApexCommon is required for all Apex plugins.** Latest version: **1.6.0**. Install separately from [Pherem Sicario's public download page](https://www.patreon.com/cw/pherem) when the 1.6.0 download is posted. ApexTactics 2.80 has been compiled successfully against ApexCommon 1.6.0 (assembly identity 1.3.0.0).
+- **ApexCommon is required for all Apex plugins.** Latest version: **1.6.1**. Download separately from [ApexCommon Releases on GitHub](https://github.com/xpheremsicariox/ApexCommon/releases/latest) or [Pherem Sicario's public download page](https://www.patreon.com/cw/pherem). ApexTactics 2.81 is built against ApexCommon 1.6.1 (assembly identity 1.3.0.0).
 - [RAGENativeUI 1.9.3](https://github.com/alexguirre/RAGENativeUI/releases/tag/1.9.3) — required for the in-game customization menu; optional for INI-only gameplay. Install separately beside GTA5.exe.
 
 ## Installation

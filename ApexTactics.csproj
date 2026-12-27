@@ -1,80 +1,58 @@
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
-    <ProjectGuid>{B742E819-3D10-4F92-9A61-7C30D5E41102}</ProjectGuid>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
     <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>ApexTactics</RootNamespace>
     <AssemblyName>ApexTactics</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <PlatformTarget>x64</PlatformTarget>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="references/**/*.cs" />
+    <None Remove="references/**/*" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="RagePluginHook">
-      <HintPath>libs\RagePluginHook.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="LSPD First Response">
-      <HintPath>libs\LSPD First Response.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="RAGENativeUI">
-      <HintPath>libs\RAGENativeUI.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
+    <!-- Mike's own shared library is the only DLL kept in libs/. -->
     <Reference Include="ApexCommon">
       <HintPath>libs\ApexCommon.dll</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Main.cs" />
-    <Compile Include="CustomizationMenu.cs" />
-    <Compile Include="PursuitStabilityAdapter.cs" />
-    <Compile Include="PrimaryLockController.cs" />
-    <Compile Include="ConvoyFormationManager.cs" />
-    <Compile Include="PitController.cs" />
-    <Compile Include="FelonyTakedownController.cs" />
-    <Compile Include="AirSupportController.cs" />
-    <Compile Include="BackupStagingController.cs" />
-    <Compile Include="TireAndEngineDynamics.cs" />
-    <Compile Include="LawVehicleRealism.cs" />
-    <Compile Include="IntersectionIntelligence.cs" />
-    <Compile Include="SuspectEscalationController.cs" />
-    <Compile Include="CombatRealismController.cs" />
-    <Compile Include="TacticalResponseController.cs" />
-    <Compile Include="TacticalEquipmentEffects.cs" />
-    <Compile Include="TacticsCompatibilityAdapter.cs" />
-    <Compile Include="SirenCutoffController.cs" />
-    <Compile Include="PursuitTrafficYield.cs" />
-    <Compile Include="TacticalTools.cs" />
+    <!-- Compile-time only: supplied by the player's GTA V install. -->
+    <PackageReference Include="RagePluginHook" Version="1.124.0">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="RAGENativeUI" Version="1.9.3">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="assets\MenuBanner.png">
-      <Link>ApexTactics\Assets\MenuBanner.png</Link>
+    <!-- Clean-room LSPDFR signatures only; output is never copied or shipped. -->
+    <ProjectReference Include="references/LspdfrReference/LspdfrReference.csproj">
+      <PrivateAssets>all</PrivateAssets>
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets/MenuBanner.png">
+      <Link>ApexTactics/Assets/MenuBanner.png</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Include="Config\ApexTactics.ini">
+    <None Include="Config/ApexTactics.ini">
       <Link>ApexTactics.ini</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

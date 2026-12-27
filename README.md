@@ -29,3 +29,12 @@ Extract the ZIP and copy the contents of its `Grand Theft Auto V` folder into yo
 See `INSTALLME.md` for exact paths and `LICENSE.txt` for usage terms.
 
 ApexCommon and RAGENativeUI are not bundled. Windows compilation and INI checks are automated; live in-game verification with ELS Legacy VCF packs and Policing Redefined partners is recommended.
+
+## Building
+
+LSPDFR, RagePluginHook, and RAGENativeUI are compile-time only and are not stored in `libs/` or shipped. RagePluginHook 1.124.0 and RAGENativeUI 1.9.3 restore from NuGet; LSPDFR signatures come from the clean-room source reference in `references/LspdfrReference`. The only DLL in `libs/` is ApexCommon, used as the compile reference for Mike's shared library.
+
+```bash
+dotnet restore ApexTactics.csproj
+dotnet build ApexTactics.csproj -c Release --no-restore
+```
