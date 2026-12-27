@@ -1,0 +1,8 @@
+ApexTactics — Software License
+Copyright (c) 2026 Pherem Sicario / Apex Development. All rights reserved.
+
+Permission is granted to download, install and use the distributed ApexTactics binary, configuration and artwork for personal GTA V single-player gameplay. Users may edit the supplied configuration for their own use and retain a personal backup.
+
+Redistribution, reuploading, resale and distribution of modified binaries or artwork require prior written permission from the copyright holder, except as permitted by applicable law. No source-code license is granted.
+
+The software is provided as is, without warranties of any kind, to the extent permitted by applicable law. Use at your own risk. No affiliation with Rockstar Games or the developers of LSPDFR or RAGE Plugin Hook is implied. Third-party dependencies are governed by their own licenses.
